@@ -1,0 +1,13 @@
+model,method,tool,sample_count,TP,FP,FN,TN,Precision,Recall,F1,Accuracy
+DeepSeek-v4-flash,Independent LLM,codeql,362,18,106,15,223,0.145161,0.545455,0.229299,0.665746
+DeepSeek-v4-flash,EvoGuidance,codeql,362,19,39,14,290,0.327586,0.575758,0.417582,0.853591
+DeepSeek-v4-flash,Independent LLM,cppcheck,379,1,54,4,320,0.018182,0.2,0.033333,0.846966
+DeepSeek-v4-flash,EvoGuidance,cppcheck,379,0,27,5,347,0.0,0.0,0,0.915567
+DeepSeek-v4-flash,Independent LLM,csa,286,6,18,10,252,0.25,0.375,0.3,0.902098
+DeepSeek-v4-flash,EvoGuidance,csa,286,6,29,10,241,0.171429,0.375,0.235294,0.863636
+GPT-6 Luna,Independent LLM,codeql,362,29,97,4,232,0.230159,0.878788,0.36478,0.720994
+GPT-6 Luna,EvoGuidance,codeql,362,25,115,8,214,0.178571,0.757576,0.289017,0.660221
+GPT-6 Luna,Independent LLM,cppcheck,379,3,266,2,108,0.011152,0.6,0.021898,0.292876
+GPT-6 Luna,EvoGuidance,cppcheck,379,5,234,0,140,0.020921,1.0,0.040984,0.382586
+GPT-6 Luna,Independent LLM,csa,286,10,139,6,131,0.067114,0.625,0.121212,0.493007
+GPT-6 Luna,EvoGuidance,csa,286,14,144,2,126,0.088608,0.875,0.16092,0.48951

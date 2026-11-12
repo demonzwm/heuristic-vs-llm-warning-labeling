@@ -1,0 +1,21 @@
+[
+  {
+    "model": "deepseek_v4_flash",
+    "parse_status": {
+      "success": 1026,
+      "explicit_label_schema_invalid": 1
+    },
+    "explicit_labels": 1027,
+    "complete_schema": 1026
+  },
+  {
+    "model": "gpt_6_luna",
+    "parse_status": {
+      "success": 994,
+      "explicit_label_schema_invalid": 32,
+      "explicit_label_conflicting_attempts": 1
+    },
+    "explicit_labels": 1027,
+    "complete_schema": 994
+  }
+]

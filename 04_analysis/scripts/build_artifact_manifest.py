@@ -22,9 +22,8 @@ def main():
         "03_llm/gpt/inputs/*.json", "03_llm/gpt/results/*.json",
         "04_analysis/ground_truth/*.json", "04_analysis/ground_truth/*.csv",
         "04_analysis/results/**/*.json", "04_analysis/results/**/*.csv",
-        "05_fusion/method/**/*.json", "05_fusion/method/**/*.jsonl", "05_fusion/method/**/*.md",
-        "05_fusion/method/**/*.txt", "05_fusion/**/results/*.json",
-        "05_fusion/analysis/results/*.csv", "05_fusion/analysis/results/*.json",
+        "05_fusion/**/*.json", "05_fusion/**/*.csv", "05_fusion/**/*.md",
+        "05_fusion/**/*.txt", "05_fusion/**/*.py",
     ):
         included.extend(ROOT.glob(pattern))
     included = sorted({p for p in included if p.is_file()})
@@ -34,7 +33,7 @@ def main():
         "ground_truth_counts": {"TP": 54, "FP": 973},
         "methods": {"Heuristic": "cross-version warning matching",
                     "LLM": ["DeepSeek-v4-flash", "gpt-6-luna"],
-                    "Fusion": "full Stage 2 verification of all 1,027 warnings"},
+                    "EvoGuidance": "one-call evolution-guided evidence review of all 1,027 warnings"},
         "hash_byte_convention": "SHA-256 after CRLF-to-LF normalization, matching Git repository blobs",
         "gpt_reasoning_effort": "low",
         "selected_ground_truth_changes": {"150": "TP", "161": "TP", "342": "FP",

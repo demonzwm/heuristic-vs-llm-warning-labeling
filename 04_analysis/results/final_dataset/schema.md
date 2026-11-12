@@ -8,9 +8,7 @@ The original benchmark warning fields are retained. Evaluation fields are:
 | `heuristic_label` | Heuristic prediction |
 | `deepseek_llm_label` | DeepSeek-v4-flash LLM prediction |
 | `gpt_6_luna_llm_label` | GPT-6 Luna LLM prediction |
-| `deepseek_stage1_label` | Frozen DeepSeek EvoVerify Stage 1 prediction |
-| `gpt_6_luna_stage1_label` | Frozen GPT EvoVerify Stage 1 prediction |
-| `deepseek_fusion_label` | DeepSeek-v4-flash Fusion prediction |
-| `gpt_6_luna_fusion_label` | GPT-6 Luna Fusion prediction |
+| `deepseek_evoguidance_label` | DeepSeek-v4-flash EvoGuidance prediction |
+| `gpt_6_luna_evoguidance_label` | GPT-6 Luna EvoGuidance prediction |
 
-All eight labels are binary TP/FP. `warning_id` is unique across 1,027 rows.
+All six labels are binary TP/FP. `warning_id` is unique across 1,027 rows.

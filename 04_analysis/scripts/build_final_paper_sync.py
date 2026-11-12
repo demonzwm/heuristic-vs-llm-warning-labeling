@@ -1,4 +1,4 @@
-"""Build paper tables from released GT and frozen heuristic, LLM, fusion predictions."""
+"""Build paper tables from released GT and frozen method predictions."""
 import csv
 import json
 from collections import Counter
@@ -71,25 +71,19 @@ def build():
                  lambda x: x["warning_info"]["warning_id"], lambda x: x["llm_based_labeling"]["deepseek"]["label"])
     gb = mapping(ROOT / "03_llm/gpt/results/gpt_6_luna_baseline_predictions_1027.json",
                  lambda x: x["warning_id"], lambda x: x["label"])
-    ds1 = mapping(FUSION / "method/stage1/deepseek_v4_flash/semantic_predictions_1027.json",
-                  lambda x: x["warning_id"], lambda x: x["semantic_prediction"])
-    gs1 = mapping(FUSION / "method/stage1/gpt_6_luna/semantic_predictions_1027.json",
-                  lambda x: x["warning_id"], lambda x: x["semantic_prediction"])
-    dcp = FUSION / "deepseek_v4_flash/results/fusion_predictions_1027.json"
-    gcp = FUSION / "gpt_6_luna/results/fusion_predictions_1027.json"
-    dc = mapping(dcp, lambda x: x["warning_id"], lambda x: x["final_label"])
-    gc = mapping(gcp, lambda x: x["warning_id"], lambda x: x["final_label"])
+    dcp = FUSION / "deepseek_v4_flash/predictions_1027.json"
+    gcp = FUSION / "gpt_6_luna/predictions_1027.json"
+    dc = mapping(dcp, lambda x: x["warning_id"], lambda x: x["label"])
+    gc = mapping(gcp, lambda x: x["warning_id"], lambda x: x["label"])
     benchmark = read(ROOT / "01_dataset/processed/benchmark/benchmark_warnings_1027.json")
     ids = {int(x["warning_id"]) for x in benchmark}
-    assert len(benchmark) == 1027 and all(set(m) == ids for m in (gt, a, db, gb, ds1, gs1, dc, gc))
+    assert len(benchmark) == 1027 and all(set(m) == ids for m in (gt, a, db, gb, dc, gc))
     rows = [{**x, "ground_truth_label": gt[int(x["warning_id"])],
              "heuristic_label": a[int(x["warning_id"])],
              "deepseek_llm_label": db[int(x["warning_id"])],
              "gpt_6_luna_llm_label": gb[int(x["warning_id"])],
-             "deepseek_stage1_label": ds1[int(x["warning_id"])],
-             "gpt_6_luna_stage1_label": gs1[int(x["warning_id"])],
-             "deepseek_fusion_label": dc[int(x["warning_id"])],
-             "gpt_6_luna_fusion_label": gc[int(x["warning_id"])]} for x in benchmark]
+             "deepseek_evoguidance_label": dc[int(x["warning_id"])],
+             "gpt_6_luna_evoguidance_label": gc[int(x["warning_id"])]} for x in benchmark]
     assert Counter(x["ground_truth_label"] for x in rows) == {"TP": 54, "FP": 973}
     save(RESULTS / "final_dataset/final_comparison_dataset_1027.json", rows)
     baseline = [("Heuristic", "heuristic_label"),
@@ -164,58 +158,41 @@ def build():
     summary = []
     fusion_sca = []
     fusion_cwe = []
-    revisions = {}
+    comparisons = []
     label_transitions = {}
-    for model, bfield, sfield, cfield, path in (
-        ("DeepSeek-v4-flash", "deepseek_llm_label", "deepseek_stage1_label", "deepseek_fusion_label", dcp),
-        ("GPT-6 Luna", "gpt_6_luna_llm_label", "gpt_6_luna_stage1_label", "gpt_6_luna_fusion_label", gcp),
+    for model, bfield, efield in (
+        ("DeepSeek-v4-flash", "deepseek_llm_label", "deepseek_evoguidance_label"),
+        ("GPT-6 Luna", "gpt_6_luna_llm_label", "gpt_6_luna_evoguidance_label"),
     ):
-        methods = (("LLM", bfield), ("Stage 1", sfield), ("Fusion", cfield))
-        summary.extend(({"model": model, "method": method, **score(rows, field)}
-                        for method, field in methods))
-        fusion_sca.extend({"model": model, "method": method, "tool": tool,
+        methods = (("Independent LLM", bfield), ("EvoGuidance", efield))
+        summary.extend({"model": model, "method": name, **score(rows, field)}
+                       for name, field in methods)
+        fusion_sca.extend({"model": model, "method": name, "tool": tool,
                            "sample_count": len(subset), **score(subset, field)}
                           for tool in sorted({x["tool_name"] for x in rows})
                           for subset in [[x for x in rows if x["tool_name"] == tool]]
-                          for method, field in methods)
-        fusion_cwe.extend({"model": model, "method": method, "cwe": cwe,
+                          for name, field in methods)
+        fusion_cwe.extend({"model": model, "method": name, "cwe": cwe,
                            "sample_count": len(subset), **score(subset, field)}
                           for cwe in sorted({x["cwe_token"] for x in expanded})
                           for subset in [[x for x in expanded if x["cwe_token"] == cwe]]
-                          for method, field in methods)
-        items = read(path)
-        stage1 = {int(x["warning_id"]): x["stage1_label"] for x in items}
-        outcomes = Counter()
-        for x in rows:
-            rid = int(x["warning_id"])
-            outcomes[("correct" if x[cfield] == x["ground_truth_label"] else "incorrect") +
-                     ("_retain" if stage1[rid] == x[cfield] else "_flip")] += 1
-            if stage1[rid] != x[cfield]:
-                outcomes[stage1[rid] + "_to_" + x[cfield]] += 1
-        reliability = Counter(x["verification"]["evolution_evidence_reliability"] for x in items)
-        assert sum(outcomes[k] for k in ("correct_retain", "incorrect_retain", "correct_flip", "incorrect_flip")) == 1027
-        revisions[model] = {"stage2_coverage": 1027, "outcomes": dict(outcomes),
-                            "evolution_evidence_reliability": dict(reliability)}
-        label_transitions[model] = {
-            "independent_llm_to_stage2": transitions(rows, bfield, cfield),
-            "stage1_to_stage2": transitions(rows, sfield, cfield),
-        }
-    table(FUSION / "analysis/results/fusion_overall_metrics.csv", summary)
-    table(FUSION / "analysis/results/fusion_sca_metrics.csv", fusion_sca)
-    table(FUSION / "analysis/results/fusion_cwe_metrics.csv", fusion_cwe)
-    table(FUSION / "analysis/results/fusion_vs_baseline_comparison.csv",
-          [{"model": name, "llm_F1": b["F1"], "stage1_F1": s["F1"], "fusion_F1": c["F1"],
-            "fusion_minus_llm_F1": round(c["F1"]-b["F1"], 6),
-            "fusion_minus_stage1_F1": round(c["F1"]-s["F1"], 6),
-            "llm_precision": b["Precision"], "stage1_precision": s["Precision"],
-            "fusion_precision": c["Precision"],
-            "llm_recall": b["Recall"], "stage1_recall": s["Recall"],
-            "fusion_recall": c["Recall"]}
-           for name in ("DeepSeek-v4-flash", "GPT-6 Luna")
-           for b, s, c in [[x for x in summary if x["model"] == name]]])
-    save(FUSION / "analysis/results/stage2_revision_analysis.json", revisions)
-    save(FUSION / "analysis/results/label_transitions.json", label_transitions)
-    print("Rebuilt GT, heuristic, LLM, fusion, RQ1, and RQ2 analyses.")
+                          for name, field in methods)
+        baseline_score, guidance_score = (score(rows, field) for _, field in methods)
+        comparisons.append({"model": model,
+                            "independent_llm_F1": baseline_score["F1"],
+                            "evoguidance_F1": guidance_score["F1"],
+                            "F1_change": round(guidance_score["F1"] - baseline_score["F1"], 6),
+                            "independent_llm_Precision": baseline_score["Precision"],
+                            "evoguidance_Precision": guidance_score["Precision"],
+                            "independent_llm_Recall": baseline_score["Recall"],
+                            "evoguidance_Recall": guidance_score["Recall"]})
+        label_transitions[model] = transitions(rows, bfield, efield)
+    table(FUSION / "analysis/overall_metrics.csv", summary)
+    table(FUSION / "analysis/sca_metrics.csv", fusion_sca)
+    table(FUSION / "analysis/cwe_metrics.csv", fusion_cwe)
+    table(FUSION / "analysis/baseline_comparison.csv", comparisons)
+    save(FUSION / "analysis/label_transition_summary.json", label_transitions)
+    print("Rebuilt GT, Heuristic, independent LLM, EvoGuidance, RQ1, and RQ2 analyses.")
 
 
 if __name__ == "__main__":

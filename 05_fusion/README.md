@@ -1,33 +1,57 @@
-# Fusion: full warning verification
+# EvoGuidance
 
-Fusion has two stages for each of the 1,027 warnings. Stage 1 judges code semantics
-using the warning slice and CWE knowledge. Stage 2 receives that model's own
-Stage 1 output, the slice, released cross-version matching facts, the CWE
-checklist, and five constructed demonstrations. It verifies both a defect
-hypothesis and a safety hypothesis before returning a binary TP/FP label.
+EvoGuidance labels each of the 1,027 static analysis warnings in one model call.
+The request contains the warning attributes, its warning-related code slice,
+and cross-version matching facts. The prompt explains the matching algorithm,
+uses the evolution observation to guide an additional code check, and asks the
+model to examine both a defect hypothesis and a safety hypothesis. The final
+label is `TP` (actionable) or `FP` (unactionable).
 
-Every warning received Stage 2 verification, independent of Heuristic or LLM labels.
-Stage 2 receives the selected Heuristic's
-matching facts, but not the Heuristic final TP/FP label or GT. The model-specific
-prompt snapshots record the exact inputs used in the completed runs.
+A continuing match directs attention to a possible safety explanation; a
+checked version with no match directs attention to a possible defect path.
+Neither observation determines the label. Incomplete search records supply no
+direction. The code evidence and remaining gaps determine the final judgment.
 
-## Released files
+## Released material
 
-- `method/prompts/`, `method/schemas/`, `method/knowledge/`, and
-  `method/demonstrations/`: reasoning instructions and constructed examples.
-- `method/stage1/{deepseek_v4_flash,gpt_6_luna}/`: each model's own 1,027 semantic outputs.
-- `method/inputs/{deepseek_v4_flash,gpt_6_luna}/`: exact 1,027 Stage 2 prompts per model.
-- `{deepseek_v4_flash,gpt_6_luna}/results/fusion_predictions_1027.json`: Fusion label and full
-  verification for every warning.
-- `analysis/results/`: same-model LLM/Stage 1/Fusion metrics, label transitions,
-  and the separate hypothesis-status consistency audit.
+- `method/prompts/`: complete model-specific instructions sent with the warning.
+- `method/output.schema.json`: expected structured response fields.
+- `data/cross_version_matching_1027.json`: the matching facts used in requests.
+- `{deepseek_v4_flash,gpt_6_luna}/requests_1027.json`: exact frozen requests,
+  including warning attributes, original code slices, and matching facts.
+- `{deepseek_v4_flash,gpt_6_luna}/responses_1027.json`: recorded responses and
+  attempts, including token usage where the provider returned it.
+- `{deepseek_v4_flash,gpt_6_luna}/predictions_1027.json`: frozen binary labels,
+  reasons, structured outputs, parse status, and request hashes.
+- `run_config.json`, `input_manifest.json`, `release_hashes.json`: model settings,
+  input paths, and content hashes.
+- `analysis/`: Overall, SCA, overlapping CWE, independent LLM comparison,
+  per-warning label transitions, and output-structure audit.
 
-Run `python 05_fusion/method/scripts/validate_fusion_release.py` for offline
-coverage, prompt-hash, label, and input-isolation checks. Rebuild evaluation
-with `python 04_analysis/scripts/build_final_paper_sync.py`.
+The released DeepSeek model ID is `deepseek-v4-flash`, with thinking disabled,
+temperature 0, top-p 1, and JSON object output. The GPT model ID is
+`gpt-6-luna`, with low reasoning effort. The exact per-request configuration
+is preserved in the request snapshots. Credentials are not included.
 
-The structural checks pass for both models. The same validator also writes
-`analysis/results/verification_consistency_audit.json`: 14 DeepSeek and 13 GPT-6
-Luna predictions have a hypothesis status that conflicts with the final label.
-These are reported without changing frozen predictions. Therefore structural
-validation passing does not mean all model reasoning is logically consistent.
+## Offline validation
+
+From the repository root:
+
+```powershell
+python 05_fusion/scripts/validate_release.py
+python 04_analysis/scripts/build_final_paper_sync.py
+python 04_analysis/scripts/build_artifact_manifest.py
+python 04_analysis/scripts/verify_artifact_manifest.py
+```
+
+The released Overall confusion matrices (TP, FP, FN, TN) are DeepSeek
+`25, 95, 29, 878` and GPT `44, 493, 10, 480`. Each model has 1,027 explicit
+binary labels. A valid explicit label does not imply a complete structured
+response: the output audit reports the parse status separately. In particular,
+GPT warning 739 has conflicting explicit labels across attempts; the frozen
+label follows the recorded final-attempt selection. No label was changed using
+ground truth.
+
+Metrics use actionable as the positive class and 0 for a zero denominator.
+A warning may belong to multiple CWE groups, so CWE counts do not add to
+Overall. The ground truth is used only for offline evaluation.

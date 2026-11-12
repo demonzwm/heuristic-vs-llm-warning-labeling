@@ -2,9 +2,9 @@
 
 This repository contains the final reproducibility package for 1,027 warnings:
 cross-version Heuristic matching, independent code-slice LLM judgments, and
-EvoVerify. Every warning enters EvoVerify Stage 2. Its DeepSeek-v4-flash and
-GPT-6 Luna variants reuse their own frozen Stage 1 outputs and receive the
-released Heuristic's evolution facts.
+EvoGuidance. Each warning receives one EvoGuidance judgment based on its
+attributes, code slice, and cross-version matching facts. DeepSeek-v4-flash and
+GPT-6 Luna use their own model-specific requests.
 
 The paper calls the classes **actionable** and **unactionable**. Stored class
 labels remain `TP` (actionable) and `FP` (unactionable); actionable is the
@@ -27,8 +27,8 @@ The executable and full parameters are in `02_heuristic/`.
 - `02_heuristic/`: released matching code, configuration, predictions, and audit.
 - `03_llm/`: unchanged independent DeepSeek and GPT predictions.
 - `04_analysis/`: unchanged GT and generated Overall, SCA, CWE, and RQ2 tables.
-- `05_fusion/`: frozen model-specific Stage 1, complete Stage 2 prompt snapshots,
-  matching facts, final EvoVerify predictions, and evaluation.
+- `05_fusion/`: EvoGuidance prompts, matching facts, frozen requests and
+  responses, final predictions, and evaluation.
 - `ARTIFACT_MANIFEST.json`: hashes of released data and prompt files.
 
 The independent LLM baseline task template is in
@@ -40,7 +40,7 @@ request texts are retained under `03_llm/gpt/inputs/`.
 
 ```powershell
 python 03_llm/scripts/gpt/validate_gpt_baseline.py
-python 05_fusion/method/scripts/validate_fusion_release.py
+python 05_fusion/scripts/validate_release.py
 python 04_analysis/scripts/build_final_paper_sync.py
 python 04_analysis/scripts/build_artifact_manifest.py
 python 04_analysis/scripts/verify_artifact_manifest.py
@@ -52,14 +52,13 @@ see `02_heuristic/README.md`. The analysis rebuild reads the one GT and frozen
 predictions. Zero-denominator metrics are reported as 0. A warning can belong
 to multiple CWE groups, so CWE counts do not sum to Overall.
 
-Structural EvoVerify validation checks 1,027 IDs, prompt hashes, Stage 1
-correspondence, and frozen labels. The separate hypothesis-status audit records
-14 DeepSeek and 13 GPT status/label conflicts without changing any label.
+EvoGuidance validation checks 1,027 IDs, request hashes, model configuration,
+frozen labels, and the released confusion matrices. The output audit separately
+records responses with an explicit label but incomplete structured output.
 Independent LLMs agree on 518 warnings; the released Heuristic disagrees with
 their shared label on 141. RQ2 IDs and GT breakdown are in `04_analysis/results/rq2/`.
 
-The final Heuristic and EvoVerify outputs were selected from validated isolated
-runs and copied into these stable paths. Original GT, independent LLM results,
-and each model's Stage 1 file remain unchanged. The external migration record
-contains the prior repository backup, source hashes, and detailed mapping.
+The final Heuristic and EvoGuidance outputs are stored under stable paths.
+Original GT and independent LLM results remain unchanged. The external update
+record contains the preceding fusion material and detailed migration mapping.
 No API call is needed to inspect or rebuild this release.
