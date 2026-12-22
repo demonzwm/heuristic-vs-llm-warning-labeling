@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[2]
-folder=root/'05_fusion'
+folder=root/'05_evoguidance'
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
 requests=read(folder/'deepseek_v4_flash/requests_1027.json')

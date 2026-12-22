@@ -1,9 +1,10 @@
-# Static-Analysis Warning Validation: Paper Artifact
+# Static Analysis Warning Labeling: An Empirical Study and a Heuristic-Guided LLM Approach
 
 This repository contains the final reproducibility package for 1,027 warnings:
-cross-version Heuristic matching, independent code-slice LLM judgments, and
+the heuristic-based approach, independent LLM-based judgments of warning-related
+code slices, and
 EvoGuidance. Each warning receives one DeepSeek-v4-flash EvoGuidance judgment
-based on its attributes, code slice, and cross-version matching facts.
+based on its attributes, warning-related code slice, and cross-version matching information.
 
 The paper calls the classes **actionable** and **unactionable**. Stored class
 labels remain `TP` (actionable) and `FP` (unactionable); actionable is the
@@ -26,7 +27,7 @@ The executable and full parameters are in `02_heuristic/`.
 - `02_heuristic/`: released matching code, configuration, predictions, and audit.
 - `03_llm/`: frozen independent DeepSeek and GPT-6 Sol predictions.
 - `04_analysis/`: unchanged GT and generated Overall, SCA, CWE, and RQ2 tables.
-- `05_fusion/`: EvoGuidance prompt, matching facts, one complete set of 1,027
+- `05_evoguidance/`: EvoGuidance prompt, matching facts, one complete set of 1,027
   DeepSeek requests and responses, predictions, and evaluation.
 - `ARTIFACT_MANIFEST.json`: hashes of released data and prompt files.
 
@@ -39,7 +40,7 @@ request texts are retained under `03_llm/gpt/inputs/`.
 
 ```powershell
 python 03_llm/scripts/gpt/validate_gpt_baseline.py
-python 05_fusion/scripts/validate_release.py
+python 05_evoguidance/scripts/validate_release.py
 python 04_analysis/scripts/build_final_paper_sync.py
 python 04_analysis/scripts/build_artifact_manifest.py
 python 04_analysis/scripts/verify_artifact_manifest.py
@@ -55,5 +56,5 @@ EvoGuidance validation checks 1,027 IDs, request hashes, model configuration,
 frozen labels, and the released confusion matrices.
 Independent LLM comparisons remain under `03_llm/` and `04_analysis/`. RQ2 IDs and GT breakdown are in `04_analysis/results/rq2/`.
 
-The final Heuristic and EvoGuidance outputs are stored under stable paths.
+The final heuristic-based and EvoGuidance outputs are stored under stable paths.
 Original GT and independent LLM results remain unchanged. No API call is needed to inspect or rebuild this release.

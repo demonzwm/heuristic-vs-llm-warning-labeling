@@ -22,8 +22,8 @@ def main():
         "03_llm/gpt/inputs/*.json", "03_llm/gpt/results/*.json",
         "04_analysis/ground_truth/*.json", "04_analysis/ground_truth/*.csv",
         "04_analysis/results/**/*.json", "04_analysis/results/**/*.csv",
-        "05_fusion/**/*.json", "05_fusion/**/*.csv", "05_fusion/**/*.md",
-        "05_fusion/**/*.txt", "05_fusion/**/*.py",
+        "05_evoguidance/**/*.json", "05_evoguidance/**/*.csv", "05_evoguidance/**/*.md",
+        "05_evoguidance/**/*.txt", "05_evoguidance/**/*.py",
     ):
         included.extend(ROOT.glob(pattern))
     included = sorted({p for p in included if p.is_file()})

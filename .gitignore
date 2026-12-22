@@ -25,7 +25,7 @@ raw_responses/
 raw_response/
 prompt_preview/
 *prompt_preview*.json
-05_fusion/runtime/
+05_evoguidance/runtime/
 api_cache/
 model_cache/
 llm_cache/

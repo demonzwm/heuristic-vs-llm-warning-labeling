@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "04_analysis/results"
-FUSION = ROOT / "05_fusion"
+EVOGUIDANCE = ROOT / "05_evoguidance"
 
 
 def read(path):
@@ -71,7 +71,7 @@ def build():
                  lambda x: x["warning_info"]["warning_id"], lambda x: x["llm_based_labeling"]["deepseek"]["label"])
     gb = mapping(ROOT / "03_llm/gpt/results/gpt_6_sol_baseline_predictions_1027.json",
                  lambda x: x["warning_id"], lambda x: x["label"])
-    dcp = FUSION / "deepseek_v4_flash/predictions_1027.json"
+    dcp = EVOGUIDANCE / "deepseek_v4_flash/predictions_1027.json"
     dc = mapping(dcp, lambda x: x["warning_id"], lambda x: x["label"])
     benchmark = read(ROOT / "01_dataset/processed/benchmark/benchmark_warnings_1027.json")
     ids = {int(x["warning_id"]) for x in benchmark}
@@ -153,8 +153,8 @@ def build():
         ],
     })
     summary = []
-    fusion_sca = []
-    fusion_cwe = []
+    evoguidance_sca = []
+    evoguidance_cwe = []
     comparisons = []
     label_transitions = {}
     for model, bfield, efield in (
@@ -163,12 +163,12 @@ def build():
         methods = (("Independent LLM", bfield), ("EvoGuidance", efield))
         summary.extend({"model": model, "method": name, **score(rows, field)}
                        for name, field in methods)
-        fusion_sca.extend({"model": model, "method": name, "tool": tool,
+        evoguidance_sca.extend({"model": model, "method": name, "tool": tool,
                            "sample_count": len(subset), **score(subset, field)}
                           for tool in sorted({x["tool_name"] for x in rows})
                           for subset in [[x for x in rows if x["tool_name"] == tool]]
                           for name, field in methods)
-        fusion_cwe.extend({"model": model, "method": name, "cwe": cwe,
+        evoguidance_cwe.extend({"model": model, "method": name, "cwe": cwe,
                            "sample_count": len(subset), **score(subset, field)}
                           for cwe in sorted({x["cwe_token"] for x in expanded})
                           for subset in [[x for x in expanded if x["cwe_token"] == cwe]]
@@ -183,11 +183,11 @@ def build():
                             "independent_llm_Recall": baseline_score["Recall"],
                             "evoguidance_Recall": guidance_score["Recall"]})
         label_transitions[model] = transitions(rows, bfield, efield)
-    table(FUSION / "analysis/overall_metrics.csv", summary)
-    table(FUSION / "analysis/sca_metrics.csv", fusion_sca)
-    table(FUSION / "analysis/cwe_metrics.csv", fusion_cwe)
-    table(FUSION / "analysis/baseline_comparison.csv", comparisons)
-    save(FUSION / "analysis/label_transition_summary.json", label_transitions)
+    table(EVOGUIDANCE / "analysis/overall_metrics.csv", summary)
+    table(EVOGUIDANCE / "analysis/sca_metrics.csv", evoguidance_sca)
+    table(EVOGUIDANCE / "analysis/cwe_metrics.csv", evoguidance_cwe)
+    table(EVOGUIDANCE / "analysis/baseline_comparison.csv", comparisons)
+    save(EVOGUIDANCE / "analysis/label_transition_summary.json", label_transitions)
     print("Rebuilt GT, Heuristic, independent LLM, EvoGuidance, RQ1, and RQ2 analyses.")
 
 

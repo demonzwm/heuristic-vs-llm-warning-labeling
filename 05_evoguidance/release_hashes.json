@@ -11,7 +11,7 @@
   "input_manifest.json": "96a8c1101653d15e530888cdd4274334b57a360f1e0298e7ef3606cc72fa49f5",
   "method/output.schema.json": "fedc76f293686cc419f93f7c9b76aa83cc1d14b57979c03f0f9537ee8e0d5ab0",
   "method/prompts/deepseek_v4_flash_prompt.txt": "b4e788edf59926072ec35a19c8628bdb08337338eaac90cb805b91b750aa47cf",
-  "README.md": "43bf31b9b8ad6f7f2327e15cb8ea31c26bbb3c34ba3276dda8c3a9f7da2fc805",
+  "README.md": "eb499ada073564703d7b28ca928b22372cc62301e777a82e1a95e97e05b655c8",
   "run_config.json": "577b277d0ff42be09312ea9e929f1fccdc99a4cb0be902288595023052b586c4",
-  "scripts/validate_release.py": "ca51752f251b7e788e2c343f9705ae496e19429082f054ed281533a0b30b16f0"
+  "scripts/validate_release.py": "9acb372f68ed612d2390bc114ff285ad6536b8e9b9a06a3a00cf042e9c61baf4"
 }
