@@ -2,7 +2,5 @@
   "benchmark": "../01_dataset/processed/benchmark/benchmark_warnings_1027.json",
   "ground_truth_for_evaluation_only": "../04_analysis/ground_truth/ground_truth_labels_1027.json",
   "matching_facts": "data/cross_version_matching_1027.json",
-  "benchmark_sha256": "1f99897d87a0789c7c350ed7e6d407a575b48c8008769d627976a65aad1e2603",
-  "matching_facts_sha256": "7f3ed348190acdc30324d030bbf73a8d13683ac59e27d6ab6649256df1dc9594",
-  "ground_truth_sha256": "c4ff2ccee19de33234361236b281bef983cdaa1e08046949bbfcbacc8cb68246"
+  "matching_facts_sha256": "6b778e897794ee378f73c95861c2c0a011ba80cf2ac5481c17b8aab01d97b642"
 }

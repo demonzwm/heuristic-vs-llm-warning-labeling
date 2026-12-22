@@ -1,186 +1,22 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Evolution-guided hypotheses v3",
-  "oneOf": [
-    {
-      "$ref": "#/definitions/deepseek"
-    },
-    {
-      "$ref": "#/definitions/gpt"
-    }
+  "type": "object",
+  "required": [
+    "id",
+    "llm_label",
+    "llm_label_reason"
   ],
-  "definitions": {
-    "condition": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "condition",
-        "code_assessment",
-        "evidence"
-      ],
-      "properties": {
-        "condition": {
-          "type": "string",
-          "minLength": 1
-        },
-        "code_assessment": {
-          "enum": [
-            "supported",
-            "refuted",
-            "unresolved"
-          ]
-        },
-        "evidence": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
+  "properties": {
+    "id": {
+      "type": "integer"
     },
-    "deepseek": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "defect_hypothesis",
-        "defect_conditions",
-        "safety_hypothesis",
-        "safety_conditions",
-        "evolution_review",
-        "id",
-        "llm_label",
-        "llm_label_reason"
-      ],
-      "properties": {
-        "defect_hypothesis": {
-          "type": "string",
-          "minLength": 1
-        },
-        "defect_conditions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/condition"
-          }
-        },
-        "safety_hypothesis": {
-          "type": "string",
-          "minLength": 1
-        },
-        "safety_conditions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/condition"
-          }
-        },
-        "evolution_review": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "status",
-            "guided_check",
-            "check_result"
-          ],
-          "properties": {
-            "status": {
-              "enum": [
-                "matched",
-                "checked_no_match",
-                "insufficient_record"
-              ]
-            },
-            "guided_check": {
-              "type": "string",
-              "minLength": 1
-            },
-            "check_result": {
-              "type": "string",
-              "minLength": 1
-            }
-          }
-        },
-        "id": {
-          "type": "integer"
-        },
-        "llm_label": {
-          "enum": [
-            "TP",
-            "FP"
-          ]
-        },
-        "llm_label_reason": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
+    "llm_label": {
+      "enum": [
+        "TP",
+        "FP"
+      ]
     },
-    "gpt": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "defect_hypothesis",
-        "defect_conditions",
-        "safety_hypothesis",
-        "safety_conditions",
-        "evolution_review",
-        "label",
-        "reason"
-      ],
-      "properties": {
-        "defect_hypothesis": {
-          "type": "string",
-          "minLength": 1
-        },
-        "defect_conditions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/condition"
-          }
-        },
-        "safety_hypothesis": {
-          "type": "string",
-          "minLength": 1
-        },
-        "safety_conditions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/condition"
-          }
-        },
-        "evolution_review": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "status",
-            "guided_check",
-            "check_result"
-          ],
-          "properties": {
-            "status": {
-              "enum": [
-                "matched",
-                "checked_no_match",
-                "insufficient_record"
-              ]
-            },
-            "guided_check": {
-              "type": "string",
-              "minLength": 1
-            },
-            "check_result": {
-              "type": "string",
-              "minLength": 1
-            }
-          }
-        },
-        "label": {
-          "enum": [
-            "TP",
-            "FP"
-          ]
-        },
-        "reason": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
+    "llm_label_reason": {
+      "type": "string"
     }
   }
 }

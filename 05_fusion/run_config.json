@@ -6,40 +6,25 @@
     "FP": "unactionable"
   },
   "positive_class": "TP",
-  "zero_denominator_metric": 0,
-  "models": {
-    "deepseek_v4_flash": {
-      "model_id": "deepseek-v4-flash",
-      "generation_config": {
-        "thinking": {
-          "type": "disabled"
-        },
-        "temperature": 0.0,
-        "top_p": 1.0,
-        "response_format": {
-          "type": "json_object"
-        },
-        "stream": false
+  "model": {
+    "model_id": "deepseek-v4-flash",
+    "generation_config": {
+      "thinking": {
+        "type": "disabled"
       },
-      "message_roles": [
-        "system",
-        "user"
-      ],
-      "request_count": 1027,
-      "request_file_sha256": "c87c0268285a1ddb582d168d167194ee395bad5945109b5838ca2999aea9ae77",
-      "prediction_file_sha256": "316922390a1c5a8fc6e3a654f9b924df949d84746716644df8d48c40ae05b205"
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "response_format": {
+        "type": "json_object"
+      },
+      "stream": false
     },
-    "gpt_6_luna": {
-      "model_id": "gpt-6-luna",
-      "generation_config": {
-        "reasoning_effort": "low"
-      },
-      "message_roles": [
-        "user"
-      ],
-      "request_count": 1027,
-      "request_file_sha256": "75d649875fe9c21915fd5366d3cc52cd410b1fb7261c2e313eb7d98cfaba439f",
-      "prediction_file_sha256": "90de97cb23d39c90af850f4a7630aa4384386035b9a7be201ccf8146d7ccf572"
-    }
+    "message_roles": [
+      "system",
+      "user"
+    ],
+    "request_count": 1027,
+    "request_file_sha256": "3f498a8346ceffbc883645dac956be973cbee90db36ecabe6ee0a34a0b40b6a1",
+    "prediction_file_sha256": "c788374936894a335b19329112e3996277d5c3195bd1b7058a6ef4c95609ae7e"
   }
 }

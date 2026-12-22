@@ -72,18 +72,15 @@ def build():
     gb = mapping(ROOT / "03_llm/gpt/results/gpt_6_luna_baseline_predictions_1027.json",
                  lambda x: x["warning_id"], lambda x: x["label"])
     dcp = FUSION / "deepseek_v4_flash/predictions_1027.json"
-    gcp = FUSION / "gpt_6_luna/predictions_1027.json"
     dc = mapping(dcp, lambda x: x["warning_id"], lambda x: x["label"])
-    gc = mapping(gcp, lambda x: x["warning_id"], lambda x: x["label"])
     benchmark = read(ROOT / "01_dataset/processed/benchmark/benchmark_warnings_1027.json")
     ids = {int(x["warning_id"]) for x in benchmark}
-    assert len(benchmark) == 1027 and all(set(m) == ids for m in (gt, a, db, gb, dc, gc))
+    assert len(benchmark) == 1027 and all(set(m) == ids for m in (gt, a, db, gb, dc))
     rows = [{**x, "ground_truth_label": gt[int(x["warning_id"])],
              "heuristic_label": a[int(x["warning_id"])],
              "deepseek_llm_label": db[int(x["warning_id"])],
              "gpt_6_luna_llm_label": gb[int(x["warning_id"])],
-             "deepseek_evoguidance_label": dc[int(x["warning_id"])],
-             "gpt_6_luna_evoguidance_label": gc[int(x["warning_id"])]} for x in benchmark]
+             "deepseek_evoguidance_label": dc[int(x["warning_id"])]} for x in benchmark]
     assert Counter(x["ground_truth_label"] for x in rows) == {"TP": 54, "FP": 973}
     save(RESULTS / "final_dataset/final_comparison_dataset_1027.json", rows)
     baseline = [("Heuristic", "heuristic_label"),
@@ -162,7 +159,6 @@ def build():
     label_transitions = {}
     for model, bfield, efield in (
         ("DeepSeek-v4-flash", "deepseek_llm_label", "deepseek_evoguidance_label"),
-        ("GPT-6 Luna", "gpt_6_luna_llm_label", "gpt_6_luna_evoguidance_label"),
     ):
         methods = (("Independent LLM", bfield), ("EvoGuidance", efield))
         summary.extend({"model": model, "method": name, **score(rows, field)}

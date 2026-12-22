@@ -2,9 +2,8 @@
 
 This repository contains the final reproducibility package for 1,027 warnings:
 cross-version Heuristic matching, independent code-slice LLM judgments, and
-EvoGuidance. Each warning receives one EvoGuidance judgment based on its
-attributes, code slice, and cross-version matching facts. DeepSeek-v4-flash and
-GPT-6 Luna use their own model-specific requests.
+EvoGuidance. Each warning receives one DeepSeek-v4-flash EvoGuidance judgment
+based on its attributes, code slice, and cross-version matching facts.
 
 The paper calls the classes **actionable** and **unactionable**. Stored class
 labels remain `TP` (actionable) and `FP` (unactionable); actionable is the
@@ -27,8 +26,8 @@ The executable and full parameters are in `02_heuristic/`.
 - `02_heuristic/`: released matching code, configuration, predictions, and audit.
 - `03_llm/`: unchanged independent DeepSeek and GPT predictions.
 - `04_analysis/`: unchanged GT and generated Overall, SCA, CWE, and RQ2 tables.
-- `05_fusion/`: EvoGuidance prompts, matching facts, frozen requests and
-  responses, final predictions, and evaluation.
+- `05_fusion/`: EvoGuidance prompt, matching facts, one complete set of 1,027
+  DeepSeek requests and responses, predictions, and evaluation.
 - `ARTIFACT_MANIFEST.json`: hashes of released data and prompt files.
 
 The independent LLM baseline task template is in
@@ -53,12 +52,8 @@ predictions. Zero-denominator metrics are reported as 0. A warning can belong
 to multiple CWE groups, so CWE counts do not sum to Overall.
 
 EvoGuidance validation checks 1,027 IDs, request hashes, model configuration,
-frozen labels, and the released confusion matrices. The output audit separately
-records responses with an explicit label but incomplete structured output.
-Independent LLMs agree on 518 warnings; the released Heuristic disagrees with
-their shared label on 141. RQ2 IDs and GT breakdown are in `04_analysis/results/rq2/`.
+frozen labels, and the released confusion matrices.
+Independent LLM comparisons remain under `03_llm/` and `04_analysis/`. RQ2 IDs and GT breakdown are in `04_analysis/results/rq2/`.
 
 The final Heuristic and EvoGuidance outputs are stored under stable paths.
-Original GT and independent LLM results remain unchanged. The external update
-record contains the preceding fusion material and detailed migration mapping.
-No API call is needed to inspect or rebuild this release.
+Original GT and independent LLM results remain unchanged. No API call is needed to inspect or rebuild this release.

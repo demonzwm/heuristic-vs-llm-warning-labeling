@@ -1,3 +1,2 @@
 model,independent_llm_F1,evoguidance_F1,F1_change,independent_llm_Precision,evoguidance_Precision,independent_llm_Recall,evoguidance_Recall
-DeepSeek-v4-flash,0.194553,0.287356,0.092803,0.123153,0.208333,0.462963,0.462963
-GPT-6 Luna,0.140468,0.1489,0.008432,0.077206,0.081937,0.777778,0.814815
+DeepSeek-v4-flash,0.194553,0.311377,0.116824,0.123153,0.230088,0.462963,0.481481
