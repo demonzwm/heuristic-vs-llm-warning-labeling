@@ -24,7 +24,7 @@ The executable and full parameters are in `02_heuristic/`.
 
 - `01_dataset/`: 1,027-warning benchmark and preprocessing materials.
 - `02_heuristic/`: released matching code, configuration, predictions, and audit.
-- `03_llm/`: unchanged independent DeepSeek and GPT predictions.
+- `03_llm/`: frozen independent DeepSeek and GPT-6 Sol predictions.
 - `04_analysis/`: unchanged GT and generated Overall, SCA, CWE, and RQ2 tables.
 - `05_fusion/`: EvoGuidance prompt, matching facts, one complete set of 1,027
   DeepSeek requests and responses, predictions, and evaluation.
@@ -32,7 +32,7 @@ The executable and full parameters are in `02_heuristic/`.
 
 The independent LLM baseline task template is in
 `03_llm/prompts/baseline_binary_prompt.py`; released binary predictions and
-their offline checks are described in `03_llm/README.md`. The frozen GPT
+their offline checks are described in `03_llm/README.md`. The frozen GPT-6 Sol
 request texts are retained under `03_llm/gpt/inputs/`.
 
 ## Offline validation and rebuild

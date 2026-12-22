@@ -32,7 +32,7 @@ def main():
         "warning_count": 1027,
         "ground_truth_counts": {"TP": 54, "FP": 973},
         "methods": {"Heuristic": "cross-version warning matching",
-                    "LLM": ["DeepSeek-v4-flash", "gpt-6-luna"],
+                    "LLM": ["DeepSeek-v4-flash", "gpt-6-sol"],
                     "EvoGuidance": "one-call evolution-guided evidence review of all 1,027 warnings"},
         "hash_byte_convention": "SHA-256 after CRLF-to-LF normalization, matching Git repository blobs",
         "gpt_reasoning_effort": "low",

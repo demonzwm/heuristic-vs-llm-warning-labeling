@@ -1,26 +1,26 @@
 {
-  "selection_rule": "DeepSeek-v4-flash LLM label equals GPT-6 Luna LLM label",
-  "selected_warnings": 518,
+  "selection_rule": "DeepSeek-v4-flash LLM label equals GPT-6 Sol LLM label",
+  "selected_warnings": 517,
   "heuristic_vs_shared_llm": {
-    "agreement": 377,
+    "agreement": 376,
     "disagreement": 141
   },
   "disagreement_directions": {
-    "heuristic_FP_shared_llm_TP": 109,
-    "heuristic_TP_shared_llm_FP": 32
+    "heuristic_FP_shared_llm_TP": 110,
+    "heuristic_TP_shared_llm_FP": 31
   },
   "groups": [
     {
       "relation": "agreement",
       "heuristic_label": "TP",
       "shared_llm_label": "TP",
-      "count": 10,
+      "count": 9,
       "ground_truth": {
-        "TP": 5,
+        "TP": 4,
         "FP": 5
       },
-      "heuristic_correct": 5,
-      "llm_correct": 5
+      "heuristic_correct": 4,
+      "llm_correct": 4
     },
     {
       "relation": "agreement",
@@ -28,35 +28,35 @@
       "shared_llm_label": "FP",
       "count": 367,
       "ground_truth": {
-        "FP": 363,
-        "TP": 4
+        "FP": 362,
+        "TP": 5
       },
-      "heuristic_correct": 363,
-      "llm_correct": 363
+      "heuristic_correct": 362,
+      "llm_correct": 362
     },
     {
       "relation": "disagreement",
       "heuristic_label": "TP",
       "shared_llm_label": "FP",
-      "count": 32,
+      "count": 31,
       "ground_truth": {
-        "FP": 26,
-        "TP": 6
+        "FP": 27,
+        "TP": 4
       },
-      "heuristic_correct": 6,
-      "llm_correct": 26
+      "heuristic_correct": 4,
+      "llm_correct": 27
     },
     {
       "relation": "disagreement",
       "heuristic_label": "FP",
       "shared_llm_label": "TP",
-      "count": 109,
+      "count": 110,
       "ground_truth": {
-        "TP": 18,
-        "FP": 91
+        "FP": 94,
+        "TP": 16
       },
-      "heuristic_correct": 91,
-      "llm_correct": 18
+      "heuristic_correct": 94,
+      "llm_correct": 16
     }
   ]
 }

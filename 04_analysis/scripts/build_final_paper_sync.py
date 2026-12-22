@@ -69,7 +69,7 @@ def build():
                 lambda x: x["warning_info"]["warning_id"], lambda x: x["heuristic_based_labeling"]["label"])
     db = mapping(ROOT / "03_llm/deepseek/results/deepseek_v4_flash_semantic_baseline_1027.json",
                  lambda x: x["warning_info"]["warning_id"], lambda x: x["llm_based_labeling"]["deepseek"]["label"])
-    gb = mapping(ROOT / "03_llm/gpt/results/gpt_6_luna_baseline_predictions_1027.json",
+    gb = mapping(ROOT / "03_llm/gpt/results/gpt_6_sol_baseline_predictions_1027.json",
                  lambda x: x["warning_id"], lambda x: x["label"])
     dcp = FUSION / "deepseek_v4_flash/predictions_1027.json"
     dc = mapping(dcp, lambda x: x["warning_id"], lambda x: x["label"])
@@ -79,13 +79,13 @@ def build():
     rows = [{**x, "ground_truth_label": gt[int(x["warning_id"])],
              "heuristic_label": a[int(x["warning_id"])],
              "deepseek_llm_label": db[int(x["warning_id"])],
-             "gpt_6_luna_llm_label": gb[int(x["warning_id"])],
+             "gpt_6_sol_llm_label": gb[int(x["warning_id"])],
              "deepseek_evoguidance_label": dc[int(x["warning_id"])]} for x in benchmark]
     assert Counter(x["ground_truth_label"] for x in rows) == {"TP": 54, "FP": 973}
     save(RESULTS / "final_dataset/final_comparison_dataset_1027.json", rows)
     baseline = [("Heuristic", "heuristic_label"),
                 ("LLM (DeepSeek-v4-flash)", "deepseek_llm_label"),
-                ("LLM (GPT-6 Luna)", "gpt_6_luna_llm_label")]
+                ("LLM (GPT-6 Sol)", "gpt_6_sol_llm_label")]
     table(RESULTS / "rq1/overall_comparison.csv",
           [{"approach": name, **score(rows, field)} for name, field in baseline])
     table(RESULTS / "rq1/sca_level_comparison.csv",
@@ -115,7 +115,7 @@ def build():
                       "ground_truth_label": x["ground_truth_label"],
                       "heuristic_label": x["heuristic_label"],
                       "deepseek_llm_label": x["deepseek_llm_label"],
-                      "gpt_6_luna_llm_label": x["gpt_6_luna_llm_label"], "category": category})
+                      "gpt_6_sol_llm_label": x["gpt_6_sol_llm_label"], "category": category})
     table(RESULTS / "rq2/prediction_agreement.csv",
           [{"category": k, "count": groups[k]} for k in sorted(groups)])
     table(RESULTS / "rq2/warning_level_agreement.csv", cases)
@@ -123,18 +123,18 @@ def build():
           [{"pair": name, **{f"heuristic_{left}_llm_{right}": sum(x["heuristic_label"] == left and x[field] == right for x in rows)
                              for left in ("TP", "FP") for right in ("TP", "FP")}}
            for name, field in (("Heuristic vs DeepSeek LLM", "deepseek_llm_label"),
-                               ("Heuristic vs GPT LLM", "gpt_6_luna_llm_label"))])
-    shared_llm = [x for x in rows if x["deepseek_llm_label"] == x["gpt_6_luna_llm_label"]]
-    assert len(shared_llm) == 518
+                               ("Heuristic vs GPT LLM", "gpt_6_sol_llm_label"))])
+    shared_llm = [x for x in rows if x["deepseek_llm_label"] == x["gpt_6_sol_llm_label"]]
+    assert len(shared_llm) == 517
     shared_cases = [{"warning_id": x["warning_id"], "ground_truth_label": x["ground_truth_label"],
                      "heuristic_label": x["heuristic_label"], "shared_llm_label": x["deepseek_llm_label"],
                      "relation": "disagreement" if x["heuristic_label"] != x["deepseek_llm_label"] else "agreement"}
                     for x in shared_llm]
-    table(RESULTS / "rq2/shared_llm_518_warning_level.csv", shared_cases)
+    table(RESULTS / "rq2/shared_llm_517_warning_level.csv", shared_cases)
     discordant = [x for x in shared_cases if x["relation"] == "disagreement"]
-    save(RESULTS / "rq2/shared_llm_518_summary.json", {
-        "selection_rule": "DeepSeek-v4-flash LLM label equals GPT-6 Luna LLM label",
-        "selected_warnings": 518,
+    save(RESULTS / "rq2/shared_llm_517_summary.json", {
+        "selection_rule": "DeepSeek-v4-flash LLM label equals GPT-6 Sol LLM label",
+        "selected_warnings": 517,
         "heuristic_vs_shared_llm": {"agreement": len(shared_cases)-len(discordant), "disagreement": len(discordant)},
         "disagreement_directions": {
             "heuristic_FP_shared_llm_TP": sum(x["heuristic_label"] == "FP" for x in discordant),
